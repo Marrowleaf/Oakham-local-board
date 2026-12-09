@@ -1082,17 +1082,38 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
     btn.textContent = 'Subscribing…';
     ok.textContent = 'Subscribing…';
     ok.style.display = 'block';
-    try {
-      var res = await fetch('https://script.google.com/macros/s/AKfycbwfQiEgUiYz851b0DCkkyuo-av0sPMCXGfGAjQ9rxIMak7393kJlFpqFORsWefIXwVL/exec', {
+    var subscribeUrl = 'https://script.google.com/macros/s/AKfycbwfQiEgUiYz851b0DCkkyuo-av0sPMCXGfGAjQ9rxIMak7393kJlFpqFORsWefIXwVL/exec';
+    var subscribeBody = JSON.stringify({
+      action: 'subscribe',
+      name: document.getElementById('nl-name').value,
+      email: document.getElementById('nl-email').value,
+      website: document.getElementById('nl-website').value
+    });
+    // One attempt at the subscribe request, with a 20-second timeout.
+    function subscribeAttempt(){
+      var controller = new AbortController();
+      var timer = setTimeout(function(){ controller.abort(); }, 20000);
+      return fetch(subscribeUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({
-          action: 'subscribe',
-          name: document.getElementById('nl-name').value,
-          email: document.getElementById('nl-email').value,
-          website: document.getElementById('nl-website').value
-        })
+        body: subscribeBody,
+        signal: controller.signal
+      }).then(function(res){
+        clearTimeout(timer);
+        return res;
+      }, function(err){
+        clearTimeout(timer);
+        throw err;
       });
+    }
+    try {
+      var res;
+      try {
+        res = await subscribeAttempt();
+      } catch (firstErr) {
+        // Timed out or failed — retry the exact same request once.
+        res = await subscribeAttempt();
+      }
       var out = await res.json().catch(function(){ return {}; });
       if (res.ok && out.ok) {
         ok.textContent = 'Thank you for subscribing — check your inbox every Monday for the latest what\u2019s on in Oakham.';
