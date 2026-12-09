@@ -193,6 +193,59 @@ nav.main button[aria-current="page"]{background:var(--green);color:#fff;border-c
 .weather-news>*{min-width:0}
 @media (min-width:960px){.weather-news{grid-template-columns:1fr 1.6fr}}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Weather app card — big now, then thumb-scrolled hour & day strips */
+.wx-card{padding:0!important;overflow:hidden;min-width:0;max-width:100%}
+.wx-card .kicker{padding:18px 20px 0;margin:0}
+.wx-now{background:#1d5c34;color:#fff;padding:18px 20px 20px;margin-top:12px}
+.wx-now-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.wx-date{font-size:1.05rem;font-weight:600;opacity:.92}
+.wx-temp{font-family:"Public Sans",system-ui,sans-serif;font-size:clamp(4.2rem,17vw,5.4rem);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-top:6px}
+.wx-temp span{font-size:.42em;font-weight:700;vertical-align:top;letter-spacing:0}
+.wx-cond{font-family:"Source Serif 4",Georgia,serif;font-size:1.55rem;font-weight:700;line-height:1.15;margin-top:6px;text-transform:capitalize}
+.wx-feels{font-size:1.08rem;line-height:1.4;margin-top:6px;opacity:.95}
+.wx-now-icon{flex:none;width:84px;height:84px;display:grid;place-items:center;color:#fff}
+.wx-now-icon svg{width:84px;height:84px}
+.wx-hilo{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wx-hilo span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 11px;font-size:1.05rem;font-weight:600;line-height:1.2}
+.wx-body{padding:16px 16px 18px;min-width:0;max-width:100%}
+@media (min-width:640px){.wx-body{padding:18px 20px 20px}}
+.wx-details{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wx-detail{background:var(--surface2);border:1px solid var(--line);padding:12px 13px;min-height:78px}
+.wx-detail span{display:block;font-size:.98rem;font-weight:700;color:var(--muted);line-height:1.2}
+.wx-detail b{display:block;font-size:1.3rem;line-height:1.2;margin-top:5px;color:var(--ink)}
+.wx-detail small{display:block;font-size:1rem;color:var(--muted);margin-top:2px;line-height:1.3}
+.wx-alert{display:flex;gap:10px;align-items:flex-start;background:var(--green-soft);border:1px solid var(--line);padding:12px 13px;margin-top:10px;font-size:1.08rem;line-height:1.4;color:var(--ink)}
+.wx-alert svg{width:22px;height:22px;flex:none;color:var(--green);margin-top:2px}
+.wx-alert b{color:var(--green)}
+.wx-section{margin-top:20px}
+.wx-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.wx-section-head h3{font-size:1.2rem}
+.wx-hint{font-size:1rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.wx-strip{display:flex;gap:10px;overflow-x:auto;max-width:100%;min-width:0;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--green) var(--surface2)}
+.wx-strip::-webkit-scrollbar{height:8px}
+.wx-strip::-webkit-scrollbar-track{background:var(--surface2)}
+.wx-strip::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px}
+.wx-strip:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wx-hour,.wx-day{scroll-snap-align:start;flex:none;text-align:center;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center}
+.wx-hour{width:86px;padding:12px 6px 11px}
+.wx-day{width:148px;padding:13px 10px 12px;text-align:center}
+.wx-hour time,.wx-day .wx-day-name{font-size:1.05rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.wx-day .wx-day-name{font-size:1.1rem}
+.wx-icon{width:40px;height:40px;display:grid;place-items:center;color:var(--green);margin:7px 0 4px}
+.wx-icon svg{width:38px;height:38px}
+.wx-day .wx-icon{margin-top:8px}
+.wx-cond-sm{font-size:.98rem;color:var(--muted);font-weight:600;line-height:1.25;margin-top:2px}
+.wx-hour-temp{font-size:1.45rem;font-weight:800;line-height:1.1;color:var(--ink)}
+.wx-rain{font-size:1rem;font-weight:700;color:var(--green);line-height:1.25;margin-top:5px;display:flex;align-items:center;gap:4px;justify-content:center}
+.wx-rain svg{width:13px;height:13px;flex:none}
+.wx-rain small{font-weight:600;color:var(--muted);font-size:.92rem}
+.wx-hilo2{font-size:1.3rem;font-weight:800;line-height:1.15;color:var(--ink);white-space:nowrap}
+.wx-hilo2 span{color:var(--muted);font-weight:600}
+.wx-day-cond{font-size:1.02rem;line-height:1.3;color:var(--ink);margin-top:6px;font-weight:600}
+.wx-range{font-size:.95rem;line-height:1.35;color:var(--muted);margin-top:5px}
+.wx-source{margin-top:16px;font-size:1.02rem;line-height:1.45;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
 /* Layout with sidebar — sidebar drops underneath on a phone */
 .layout{display:grid;grid-template-columns:1fr;gap:26px;margin-top:32px;align-items:start}
 .layout>*{min-width:0}
@@ -517,52 +570,80 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
 
     <div class="section" aria-label="Weather and local news">
       <div class="weather-news">
-        <div class="side-card" style="padding:20px">
+        <div class="side-card wx-card">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <symbol id="wx-i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.2 4.2 0 0 0 .7-8.35A5.7 5.7 0 0 0 7 8.55 4.4 4.4 0 0 0 6.5 19Z"/></g></symbol>
+            <symbol id="wx-i-suncloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.6"/><path d="M8 2.5v1.2M3.8 7h1.2M5 3.8l.9.9M11 3.8l-.9.9"/><path d="M9 20h9.2a3.6 3.6 0 0 0 .6-7.14A4.9 4.9 0 0 0 9.4 11.4 3.8 3.8 0 0 0 9 20Z"/></g></symbol>
+            <symbol id="wx-i-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 15.5h11a4.2 4.2 0 0 0 .7-8.35A5.7 5.7 0 0 0 7 5.05 4.4 4.4 0 0 0 6.5 15.5Z"/><path d="M9 18.5l-.7 2M13 18.5l-.7 2M17 18.5l-.7 2"/></g></symbol>
+            <symbol id="wx-i-drop" viewBox="0 0 24 24"><path d="M12 3.5c2.8 3.4 5 6.2 5 9.3a5 5 0 1 1-10 0c0-3.1 2.2-5.9 5-9.3Z" fill="currentColor"/></symbol>
+            <symbol id="wx-i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></g></symbol>
+          </defs></svg>
           <p class="kicker">Oakham weather</p>
-          <h2 style="font-size:1.3rem">Wednesday 9 Dec — mostly cloudy</h2>
-          <p style="margin-top:10px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:2.4rem;font-weight:800">11°C</span> <span style="color:var(--muted)">now · High 12°C · Low 9°C</span></p>
-          <ul style="margin-top:8px">
-            <li><strong>Now:</strong> mostly cloudy, feels like 8°C — 9% chance of precipitation</li>
-            <li><strong>Today:</strong> mostly cloudy</li>
-            <li><strong>Wind:</strong> 15 mph</li>
-            <li><strong>Humidity:</strong> 90%</li>
-            <li><strong>Sun:</strong> sunrise 8.02am · sunset 3.48pm</li>
-            <li><strong>No weather alerts</strong> for Oakham today</li>
-          </ul>
-          <p style="margin-top:12px"><strong>Hour by hour today:</strong></p>
-          <ul style="margin-top:6px">
-            <li><strong>08:00:</strong> cloudy — 10°C, 9% chance of precipitation</li>
-            <li><strong>09:00:</strong> cloudy — 10°C, 9% chance of precipitation</li>
-            <li><strong>10:00:</strong> cloudy — 11°C, 3% chance of precipitation</li>
-            <li><strong>11:00:</strong> cloudy — 11°C, 3% chance of precipitation</li>
-            <li><strong>12:00:</strong> cloudy — 11°C, 2% chance of precipitation</li>
-            <li><strong>13:00:</strong> cloudy — 12°C, 6% chance of precipitation</li>
-            <li><strong>14:00:</strong> cloudy — 11°C, 13% chance of precipitation</li>
-            <li><strong>15:00:</strong> cloudy — 11°C, 24% chance of precipitation</li>
-            <li><strong>16:00:</strong> cloudy — 11°C, 10% chance of precipitation</li>
-            <li><strong>17:00:</strong> cloudy — 11°C, 14% chance of precipitation</li>
-            <li><strong>18:00:</strong> cloudy — 11°C, 24% chance of precipitation</li>
-            <li><strong>19:00:</strong> cloudy — 11°C, 17% chance of precipitation</li>
-            <li><strong>20:00:</strong> cloudy — 11°C, 23% chance of precipitation</li>
-            <li><strong>21:00:</strong> cloudy — 11°C, 21% chance of precipitation</li>
-            <li><strong>22:00:</strong> cloudy — 11°C, 20% chance of precipitation</li>
-            <li><strong>23:00:</strong> cloudy — 11°C, 8% chance of precipitation</li>
-          </ul>
-          <p style="margin-top:12px"><strong>Coming days:</strong></p>
-          <ul style="margin-top:6px">
-            <li><strong>Wed 9 Dec:</strong> 12°C / 9°C — Cloudy. Highs 11 to 13C and lows 8 to 10C. (20%)</li>
-            <li><strong>Thu 10 Dec:</strong> 12°C / 2°C — Mostly cloudy. Highs 11 to 13C and lows 1 to 3C. (20%)</li>
-            <li><strong>Fri 11 Dec:</strong> 5°C / -1°C — Mix of sun and clouds. Highs 4 to 6C and lows -2 to 0C. (10%)</li>
-            <li><strong>Sat 12 Dec:</strong> 7°C / 6°C — Afternoon light rain. Highs 6 to 8C and lows 5 to 7C. (70%)</li>
-            <li><strong>Sun 13 Dec:</strong> 8°C / 6°C — Mostly cloudy. Highs 7 to 9C and lows 5 to 7C. (20%)</li>
-            <li><strong>Mon 14 Dec:</strong> 12°C / 10°C — Light rain. Highs 11 to 13C and lows 9 to 11C. (40%)</li>
-            <li><strong>Tue 15 Dec:</strong> 12°C / 8°C — Chance of afternoon showers. Highs 11 to 13C and lows 7 to 9C. (40%)</li>
-            <li><strong>Wed 16 Dec:</strong> 10°C / 6°C — Considerable cloudiness. Highs 9 to 11C and lows 5 to 7C. (20%)</li>
-            <li><strong>Thu 17 Dec:</strong> 9°C / 7°C — Mix of sun and clouds. Highs 8 to 10C and lows 6 to 8C. (20%)</li>
-            <li><strong>Fri 18 Dec:</strong> 8°C / 5°C — Chance of showers. Highs 7 to 9C and lows 4 to 6C. (60%)</li>
-            <li><strong>Sat 19 Dec:</strong> 7°C / 4°C — Partly cloudy. Highs 6 to 8C and lows 3 to 5C. (20%)</li>
-          </ul>
-          <p style="margin-top:10px;font-size:1.125rem;color:var(--muted)">Snapshot checked Wed 9 Dec 2026. Source: <a href="https://weather.com/gb/england/city/oakham/today" target="_blank" rel="noopener">weather.com — Oakham today</a></p>
+          <div class="wx-now">
+            <div class="wx-now-top">
+              <div>
+                <p class="wx-date">Wednesday 9 Dec</p>
+                <p class="wx-temp">11°<span>C</span></p>
+                <p class="wx-cond">Mostly cloudy</p>
+                <p class="wx-feels">Now: mostly cloudy, feels like 8°C — 9% chance of precipitation</p>
+              </div>
+              <div class="wx-now-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></div>
+            </div>
+            <div class="wx-hilo" aria-label="Today high and low">
+              <span>High 12°C</span>
+              <span>Low 9°C</span>
+              <span>Today: mostly cloudy</span>
+            </div>
+          </div>
+          <div class="wx-body">
+            <div class="wx-details">
+              <div class="wx-detail"><span>Wind</span><b>15 mph</b></div>
+              <div class="wx-detail"><span>Humidity</span><b>90%</b></div>
+              <div class="wx-detail"><span>Sunrise</span><b>8.02am</b></div>
+              <div class="wx-detail"><span>Sunset</span><b>3.48pm</b></div>
+            </div>
+            <p class="wx-alert"><svg aria-hidden="true"><use href="#wx-i-check"></use></svg><span><b>No weather alerts</b> for Oakham today</span></p>
+
+            <section class="wx-section" aria-label="Hour by hour today">
+              <div class="wx-section-head"><h3>Hour by hour today</h3><span class="wx-hint">Scroll sideways →</span></div>
+              <div class="wx-strip" tabindex="0" aria-label="Hourly forecast, scroll sideways">
+                <article class="wx-hour"><time>08:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">10°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>9%<small>rain</small></p></article>
+                <article class="wx-hour"><time>09:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">10°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>9%<small>rain</small></p></article>
+                <article class="wx-hour"><time>10:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>3%<small>rain</small></p></article>
+                <article class="wx-hour"><time>11:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>3%<small>rain</small></p></article>
+                <article class="wx-hour"><time>12:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>2%<small>rain</small></p></article>
+                <article class="wx-hour"><time>13:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">12°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>6%<small>rain</small></p></article>
+                <article class="wx-hour"><time>14:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>13%<small>rain</small></p></article>
+                <article class="wx-hour"><time>15:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>24%<small>rain</small></p></article>
+                <article class="wx-hour"><time>16:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>10%<small>rain</small></p></article>
+                <article class="wx-hour"><time>17:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>14%<small>rain</small></p></article>
+                <article class="wx-hour"><time>18:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>24%<small>rain</small></p></article>
+                <article class="wx-hour"><time>19:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>17%<small>rain</small></p></article>
+                <article class="wx-hour"><time>20:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>23%<small>rain</small></p></article>
+                <article class="wx-hour"><time>21:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>21%<small>rain</small></p></article>
+                <article class="wx-hour"><time>22:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p></article>
+                <article class="wx-hour"><time>23:00</time><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-cond-sm">Cloudy</p><p class="wx-hour-temp">11°C</p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>8%<small>rain</small></p></article>
+              </div>
+            </section>
+
+            <section class="wx-section" aria-label="Coming days">
+              <div class="wx-section-head"><h3>Coming days</h3><span class="wx-hint">Scroll sideways →</span></div>
+              <div class="wx-strip" tabindex="0" aria-label="Daily forecast, scroll sideways">
+                <article class="wx-day"><p class="wx-day-name">Wed 9 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-hilo2">12°C <span>/ 9°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Cloudy</p><p class="wx-range">Highs 11 to 13C and lows 8 to 10C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Thu 10 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-hilo2">12°C <span>/ 2°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Mostly cloudy</p><p class="wx-range">Highs 11 to 13C and lows 1 to 3C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Fri 11 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-suncloud"></use></svg></span><p class="wx-hilo2">5°C <span>/ -1°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>10%<small>rain</small></p><p class="wx-day-cond">Mix of sun and clouds</p><p class="wx-range">Highs 4 to 6C and lows -2 to 0C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Sat 12 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-rain"></use></svg></span><p class="wx-hilo2">7°C <span>/ 6°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>70%<small>rain</small></p><p class="wx-day-cond">Afternoon light rain</p><p class="wx-range">Highs 6 to 8C and lows 5 to 7C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Sun 13 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-hilo2">8°C <span>/ 6°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Mostly cloudy</p><p class="wx-range">Highs 7 to 9C and lows 5 to 7C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Mon 14 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-rain"></use></svg></span><p class="wx-hilo2">12°C <span>/ 10°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>40%<small>rain</small></p><p class="wx-day-cond">Light rain</p><p class="wx-range">Highs 11 to 13C and lows 9 to 11C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Tue 15 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-rain"></use></svg></span><p class="wx-hilo2">12°C <span>/ 8°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>40%<small>rain</small></p><p class="wx-day-cond">Chance of afternoon showers</p><p class="wx-range">Highs 11 to 13C and lows 7 to 9C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Wed 16 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-cloud"></use></svg></span><p class="wx-hilo2">10°C <span>/ 6°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Considerable cloudiness</p><p class="wx-range">Highs 9 to 11C and lows 5 to 7C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Thu 17 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-suncloud"></use></svg></span><p class="wx-hilo2">9°C <span>/ 7°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Mix of sun and clouds</p><p class="wx-range">Highs 8 to 10C and lows 6 to 8C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Fri 18 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-rain"></use></svg></span><p class="wx-hilo2">8°C <span>/ 5°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>60%<small>rain</small></p><p class="wx-day-cond">Chance of showers</p><p class="wx-range">Highs 7 to 9C and lows 4 to 6C.</p></article>
+                <article class="wx-day"><p class="wx-day-name">Sat 19 Dec</p><span class="wx-icon" aria-hidden="true"><svg><use href="#wx-i-suncloud"></use></svg></span><p class="wx-hilo2">7°C <span>/ 4°C</span></p><p class="wx-rain"><svg aria-hidden="true"><use href="#wx-i-drop"></use></svg>20%<small>rain</small></p><p class="wx-day-cond">Partly cloudy</p><p class="wx-range">Highs 6 to 8C and lows 3 to 5C.</p></article>
+              </div>
+            </section>
+            <p class="wx-source">Snapshot checked Wed 9 Dec 2026. Source: <a href="https://weather.com/gb/england/city/oakham/today" target="_blank" rel="noopener">weather.com — Oakham today</a></p>
+          </div>
         </div>
         <div class="side-card" style="padding:20px">
           <p class="kicker">Latest local news</p>
