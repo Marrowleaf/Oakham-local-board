@@ -501,8 +501,18 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
     <section class="newsletter" aria-label="Weekly email signup" id="newsletter">
       <h2>Get Oakham news in your inbox every Monday morning</h2>
       <p>Would you like a short email every Monday morning? It has the week's events, market days, new notices and a look at local shops and businesses — so you don't have to remember to check the board. It's free, and you can stop it at any time with one click in the email.</p>
-      <p style="margin-top:16px"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdAcvdh_FjFwopDlKbBjUCCaLR0jArAnYxG3YgYlFIdIEpIjw/viewform" target="_blank" rel="noopener">Sign me up</a></p>
-      <p class="newsletter-note">Pressing “Sign me up” opens a short form in a new tab — it only asks for your name and email address. We only use your email for this weekly email — nothing else.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label>Your name <span style="font-weight:500;color:var(--muted)">Optional</span><input type="text" id="nl-name" autocomplete="name" placeholder="e.g. Alex"></label>
+        <label>Your email <input type="email" id="nl-email" autocomplete="email" placeholder="you@example.co.uk" required></label>
+        <button type="submit" class="btn btn-primary" id="nl-subscribe">Subscribe</button>
+        <!-- Honeypot: hidden from people, bots fill it in and get ignored. -->
+        <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+          <label>Website <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+      </form>
+      <div class="notice-ok" id="nl-ok" role="status"></div>
+      <p class="newsletter-note">One email a week, every Monday. Unsubscribe anytime.</p>
+      <p class="newsletter-note">Join 13 neighbours getting the Monday email</p>
     </section>
 
     <div class="section" aria-label="Weather and local news">
@@ -1061,6 +1071,40 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
     a.href='mailto:newsletter@oakhamlocalboard.co.uk?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     showOk('Opening your email app with the message ready, addressed to the board — just press send.');
+  });
+
+  // Newsletter signup -> inline subscribe (Apps Script), same endpoint as the contact form
+  document.getElementById('newsletter-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn = document.getElementById('nl-subscribe');
+    var ok = document.getElementById('nl-ok');
+    btn.disabled = true;
+    btn.textContent = 'Subscribing…';
+    ok.textContent = 'Subscribing…';
+    ok.style.display = 'block';
+    try {
+      var res = await fetch('https://script.google.com/macros/s/AKfycbwfQiEgUiYz851b0DCkkyuo-av0sPMCXGfGAjQ9rxIMak7393kJlFpqFORsWefIXwVL/exec', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({
+          action: 'subscribe',
+          name: document.getElementById('nl-name').value,
+          email: document.getElementById('nl-email').value,
+          website: document.getElementById('nl-website').value
+        })
+      });
+      var out = await res.json().catch(function(){ return {}; });
+      if (res.ok && out.ok) {
+        ok.textContent = 'Thank you for subscribing — check your inbox every Monday for the latest what\u2019s on in Oakham.';
+        document.getElementById('newsletter-form').reset();
+      } else {
+        ok.textContent = out.error || 'That didn\u2019t go through — please check your email address and try again.';
+      }
+    } catch (err) {
+      ok.textContent = 'No connection just now — please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Subscribe';
   });
 
   // "A board for my town" — show the extra guidance when that option is picked
