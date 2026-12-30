@@ -443,30 +443,6 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
     },
     {
       "@type": "Event",
-      "name": "New Year's Day Dip at Rutland Water",
-      "startDate": "2027-01-01T09:30:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "description": "Anglian Water's annual dip is the brisk way to start the year, with a swim in Rutland Water on New Year's Day.",
-      "url": "https://oakhamlocalboard.co.uk/",
-      "location": {
-        "@type": "Place",
-        "name": "Rutland Harbour Café, Bull Brigg Lane, Whitwell, Oakham, LE15 8BL",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Whitwell",
-          "addressRegion": "Rutland",
-          "addressCountry": "GB"
-        }
-      },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Rutland Harbour Café, Bull Brigg Lane, Whitwell, Oakham, LE15 8BL",
-        "url": "https://oakhamlocalboard.co.uk/"
-      },
-      "image": "https://oakhamlocalboard.co.uk/favicon.png"
-    },
-    {
-      "@type": "Event",
       "name": "Festive afternoon tea at Rutland Hall",
       "endDate": "2027-01-10",
       "eventStatus": "https://schema.org/EventScheduled",
@@ -691,6 +667,14 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
       <h2>Get Oakham news in your inbox every Monday morning</h2>
       <p>Would you like a short email every Monday morning? It has the week's events, market days, new notices and a look at local shops and businesses — so you don't have to remember to check the board. It's free, and you can stop it at any time with one click in the email.</p>
       <form class="newsletter-form" id="newsletter-form">
+        <div style="grid-column:1/-1">
+          <p style="font-weight:700;font-size:1.125rem;margin-bottom:10px">How often would you like the Oakham Local Board email?</p>
+          <div class="radio-row" role="radiogroup" aria-label="How often would you like the Oakham Local Board email?" style="margin-bottom:10px">
+            <label><input type="radio" name="nl-frequency" value="weekly" checked> Weekly — every Monday: what's on this week, local news and community notices.</label>
+            <label><input type="radio" name="nl-frequency" value="monthly"> Monthly — once a month: the month ahead's dates and highlights, in one email.</label>
+          </div>
+          <p style="color:var(--muted);font-size:1.125rem">Free either way. Unsubscribe any time.</p>
+        </div>
         <label>Your name <span style="font-weight:500;color:var(--muted)">Optional</span><input type="text" id="nl-name" autocomplete="name" placeholder="e.g. Alex"></label>
         <label>Your email <input type="email" id="nl-email" autocomplete="email" placeholder="you@example.co.uk" required></label>
         <button type="submit" class="btn btn-primary" id="nl-subscribe">Subscribe</button>
@@ -700,7 +684,7 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
         </div>
       </form>
       <div class="notice-ok" id="nl-ok" role="status"></div>
-      <p class="newsletter-note">One email a week, every Monday. Unsubscribe anytime.</p>
+      <p class="newsletter-note">Choose weekly (every Monday) or monthly (the month ahead in one email). Unsubscribe anytime.</p>
       <p class="newsletter-note">Join 29 neighbours getting the Monday email</p>
     </section>
 
@@ -802,11 +786,6 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
             <a href="#" data-goto="events">See all events</a>
           </div>
           <div class="events" style="grid-template-columns:1fr">
-            <article class="event">
-              <div class="date-badge"><div class="date-box"><b>1</b><span>Jan</span></div><div><h3>New Year's Day Dip at Rutland Water</h3><p class="when">Friday 1 January 2027, Registration from 9.30am, dip starts at 11am</p></div></div>
-              <p>Anglian Water's annual dip is the brisk way to start the year, with a swim in Rutland Water on New Year's Day.</p>
-              <p class="venue">At: Rutland Harbour Café, Bull Brigg Lane, Whitwell, Oakham, LE15 8BL</p>
-            </article>
                     </div>
         </div>
 
@@ -900,7 +879,6 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
       <button data-filter="market" aria-pressed="false">Markets &amp; shopping</button>
     </div>
     <div class="events" id="events-grid">
-      <article class="event" data-cats="outdoors"><div class="date-badge"><div class="date-box"><b>1</b><span>Jan</span></div><div><h3>New Year's Day Dip at Rutland Water</h3><p class="when">Friday 1 January 2027, Registration from 9.30am, dip starts at 11am</p></div></div><p>Anglian Water's annual dip is the brisk way to start the year, with a swim in Rutland Water on New Year's Day.</p><p class="venue">At: Rutland Harbour Café, Bull Brigg Lane, Whitwell, Oakham, LE15 8BL</p><div class="tags"><span class="tag">Outdoors</span></div><p style="font-size:1.125rem">Source: <a href="https://eastaway.co.uk/whats-on-in-stamford-and-rutland-january-2027/" target="_blank" rel="noopener">eastaway.co.uk</a></p></article>
       <article class="event" data-cats="food"><div class="date-badge"><div class="date-box"><b>10</b><span>Jan</span></div><div><h3>Festive afternoon tea at Rutland Hall</h3><p class="when">Until Sunday 10 January 2027, 12pm to 4pm</p></div></div><p>Festive afternoon tea at Rutland Hall, served at Blossoms Restaurant &amp; Bar overlooking Rutland Water.</p><p class="venue">At: Blossoms Restaurant &amp; Bar, Rutland Hall Hotel &amp; Spa</p><div class="tags"><span class="tag">Food &amp; Drink</span></div><p style="font-size:1.125rem">Source: <a href="https://eastaway.co.uk/whats-on-in-stamford-and-rutland-january-2027/" target="_blank" rel="noopener">eastaway.co.uk</a></p></article>
       <article class="event" data-cats="outdoors"><div class="date-badge"><div class="date-box"><b>16</b><span>Jan</span></div><div><h3>Wildfowl and Wader Day at Rutland Water with Terry Mitcham</h3><p class="when">Saturday 16 January 2027</p></div></div><p>Travel by car to sites around Rutland Water and walk onto the reserve to look for wildfowl and waders. Cost is £15 per person, or £10 for permit holders, plus Eventbrite fees.</p><p class="venue">At: Anglian Water Birdwatching Centre, Egleton, Oakham, Rutland, LE15 8BT</p><div class="tags"><span class="tag">Outdoors</span></div><p style="font-size:1.125rem">Source: <a href="https://walkmates.com/walks/1473/instance/1749/wildfowl-and-wader-day-at-rutland-water-with-terry-mitcham" target="_blank" rel="noopener">walkmates.com</a></p></article>
       <article class="event" data-cats="outdoors"><div class="date-badge"><div class="date-box"><b>22</b><span>Jan</span></div><div><h3>Terry’s Friday Birdwatching Walks</h3><p class="when">Friday 22 January 2027</p></div></div><p>A recurring Friday birdwatching walk led by Terry at the Anglian Water Birdwatching Centre, part of Rutland Water Nature Reserve.</p><p class="venue">At: Anglian Water Birdwatching Centre, Rutland Water Nature Reserve, Oakham, LE15 8BT</p><div class="tags"><span class="tag">Outdoors</span></div><p style="font-size:1.125rem">Source: <a href="https://huddlepin.com/events/rutland-water-nature-reserve/terrys-friday-birdwatching-walks-2026" target="_blank" rel="noopener">huddlepin.com</a></p></article>
@@ -1403,10 +1381,13 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
     ok.textContent = 'Subscribing…';
     ok.style.display = 'block';
     var subscribeUrl = 'https://script.google.com/macros/s/AKfycbwfQiEgUiYz851b0DCkkyuo-av0sPMCXGfGAjQ9rxIMak7393kJlFpqFORsWefIXwVL/exec';
+    var frequencyEl = document.querySelector('input[name="nl-frequency"]:checked');
+    var frequency = frequencyEl ? frequencyEl.value : 'weekly';
     var subscribeBody = JSON.stringify({
       action: 'subscribe',
       name: document.getElementById('nl-name').value,
       email: document.getElementById('nl-email').value,
+      frequency: frequency,
       website: document.getElementById('nl-website').value
     });
     // One attempt at the subscribe request, with a 20-second timeout.
@@ -1436,7 +1417,9 @@ footer.site a:hover{color:var(--green);text-decoration:underline}
       }
       var out = await res.json().catch(function(){ return {}; });
       if (res.ok && out.ok) {
-        ok.textContent = 'Thank you for subscribing — check your inbox every Monday for the latest what\u2019s on in Oakham.';
+        ok.textContent = frequency === 'monthly'
+          ? 'Thank you for subscribing — you\'ll get one email a month, at the start of the month, with the month ahead\'s dates and highlights.'
+          : 'Thank you for subscribing — check your inbox every Monday for the latest what\u2019s on in Oakham.';
         document.getElementById('newsletter-form').reset();
       } else {
         ok.textContent = out.error || 'That didn\u2019t go through — please check your email address and try again.';
